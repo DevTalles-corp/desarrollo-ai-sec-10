@@ -27,4 +27,11 @@ related:
 
 ## Fuera de alcance
 
+<!-- Lo que parece parte de esta funcionalidad, pero esta spec no construye. Lo propone el agente y lo decide quien aprueba la spec. Si no hay nada, escribí: - Sin elementos. -->
+- <Lo que esta spec no construye.>
+
 ## Preguntas abiertas
+
+<!-- Lo que falta definir para construir esta spec. Las preguntas las escribe el agente y las responde quien aprueba la spec; la spec pasa a approved recién cuando todas tienen respuesta. Si la respuesta a una pregunta describe un escenario, un caso con su resultado, sumalo también en Escenarios. Si no hay preguntas, escribí: - Sin elementos. -->
+- <Pregunta.>
+  Respuesta: <pendiente>
