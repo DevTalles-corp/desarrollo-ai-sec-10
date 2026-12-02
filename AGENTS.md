@@ -10,3 +10,7 @@ Comandos:
 Qué hace el agente antes de escribir, cuando algo lo frena y al cerrar está en la sección "El agente" de docs/constitution.md.
 
 Las skills del proyecto están en `.agents/skills/`, y su plantilla en `docs/templates/skill.md`.
+
+Las plantillas del SDD están en `sdd/templates/`.
+
+Los comandos de OpenCode están en `.opencode/commands/`, y su plantilla en `docs/templates/command.md`. El ciclo SDD se ejecuta con `/spec`, `/design`, `/tasks`, `/apply` y `/verify`.
