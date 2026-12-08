@@ -31,7 +31,7 @@ public class EquipmentNotFoundException extends NotFoundException {
 }
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `EXCEPTIONS_EXTEND_A_BASE` y `EXCEPTIONS_LIVE_IN_EXCEPTION_PACKAGE`, en `ErrorHandlingArchitectureTests`, dan rojo si una excepción de feature no extiende `NotFoundException` o `BusinessRuleException`, o si una excepción que extiende una de esas bases fuera de `shared.error` no vive en un paquete `exception`.
 
 ### La excepción arma su mensaje en castellano en el constructor, a partir del dato del caso
 
@@ -71,7 +71,7 @@ public EquipmentResponse findEquipment(Long id) {
 
 El handler global responde por la excepción base: `NotFoundException` con 404 y `BusinessRuleException` con 409. No se agrega un método por cada excepción concreta. Ejemplo: no se crea un `handleEquipmentNotFoundException` en `GlobalExceptionHandler`; basta con el método para `NotFoundException`.
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `HANDLER_ONLY_KNOWS_THE_BASES`, en `ErrorHandlingArchitectureTests`, da rojo si `GlobalExceptionHandler` depende de una excepción concreta de un paquete `exception` en lugar de conocer solo las bases de `shared.error`.
 
 ## Qué evitar
 

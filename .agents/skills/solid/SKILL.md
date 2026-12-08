@@ -46,7 +46,7 @@ Una interfaz tiene solo los métodos que necesita quien la usa. Cuando una featu
 
 `RentalService` usa `CatalogApi`, que tiene solo `findEquipment`, y no `EquipmentService` con sus cinco métodos.
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `NO_UNSUPPORTED_OPERATIONS`, en `SolidArchitectureTests`, da rojo si una clase depende de `UnsupportedOperationException`, porque una implementación que lanza esa excepción tiene un método que no le corresponde.
 
 ### Inversión de dependencias: entre features, se depende de una abstracción
 
