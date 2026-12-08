@@ -24,7 +24,7 @@ public record EquipmentRequest(@NotBlank String name, @NotBlank String serial) {
 public record EquipmentResponse(Long id, String name, String serial, EquipmentStatus status) {}
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `DTOS_ARE_REQUEST_OR_RESPONSE_RECORDS`, en `DtoMappingArchitectureTests`, da rojo si una clase de un paquete `dto` no termina en `Request` o `Response`, o si no es un `record`.
 
 ### La entrada trae solo los datos que conoce quien llama a la API
 
@@ -43,7 +43,7 @@ public ResponseEntity<EquipmentResponse> createEquipment(@Valid @RequestBody Equ
 
 `RentalRequest` sí trae `equipmentId`, porque quien alquila sabe qué equipo quiere.
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `REQUESTS_HAVE_NO_ID`, en `DtoMappingArchitectureTests`, da rojo si una clase que termina en `Request` tiene un campo `id`; los otros datos que decide otra capa, como el estado inicial, los revisamos en el `git diff` de la tarea.
 
 ### La salida no lleva entidades; las relaciones se reducen a los datos necesarios
 
@@ -59,7 +59,7 @@ public record RentalResponse(
 ) {}
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `ENTITIES_STAY_OUT_OF_DTOS_AND_CONTROLLERS`, en `DtoMappingArchitectureTests`, da rojo si un DTO o un controller usa una entidad.
 
 ### El mapper solo convierte datos
 
@@ -86,7 +86,7 @@ public class EquipmentMapper {
 }
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `MAPPERS_ARE_COMPONENTS_USED_BY_SERVICES`, en `DtoMappingArchitectureTests`, da rojo si un mapper no tiene `@Component` o si lo usa una clase fuera de `service` y `mapper`; `LAYERS_ARE_CLOSED` da rojo si el mapper usa un `repository` o un `service`.
 
 ### La api de una feature expone su propio record
 
@@ -102,7 +102,7 @@ public interface CatalogApi {
 }
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `APIS_EXPOSE_THEIR_OWN_RECORDS`, en `DtoMappingArchitectureTests`, da rojo si una clase de `api` depende de un DTO o de una entidad.
 
 ## Qué evitar
 
