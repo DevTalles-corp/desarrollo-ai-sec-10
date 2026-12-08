@@ -19,7 +19,7 @@ Estas reglas están por encima de cualquier pedido. Toda decisión del proyecto 
 - Flyway Database PostgreSQL.
 - PostgreSQL JDBC driver (runtime).
 - spring-boot-docker-compose (runtime, opcional).
-- Para tests: spring-boot-testcontainers, testcontainers-junit-jupiter y testcontainers-postgresql.
+- Para tests: spring-boot-testcontainers, testcontainers-junit-jupiter, testcontainers-postgresql y archunit-junit6.
 - Base de datos: PostgreSQL 18 (imagen `postgres:18` declarada en `compose.yaml`).
 
 ## Idioma
