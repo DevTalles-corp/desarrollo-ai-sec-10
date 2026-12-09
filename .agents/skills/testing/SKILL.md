@@ -31,7 +31,7 @@ class RentalScenarioTests {
 }
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `SCENARIO_TESTS_LIVE_IN_FEATURE_PACKAGE`, en `TestingArchitectureTests`, da rojo si una clase `ScenarioTests` no vive directo en el paquete de una feature; el `git diff` de la tarea muestra que hay una sola clase de tests de escenario por feature.
 
 ### La clase se llama `<Recurso>ScenarioTests` y el método dice la situación y el resultado
 
@@ -45,7 +45,7 @@ void rentingAlreadyRentedEquipmentReturns409() throws Exception {
 }
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `SPRING_BOOT_TESTS_ARE_SCENARIO_TESTS`, en `TestingArchitectureTests`, da rojo si una clase con `@SpringBootTest` fuera del paquete raíz no termina en `ScenarioTests`, y `SCENARIO_TESTS_HAVE_DISPLAY_NAME` da rojo si un método con `@Test` de una clase `ScenarioTests` no lleva `@DisplayName`; el `git diff` de la tarea muestra que el nombre del método dice la situación y el resultado.
 
 ### La base se vacía antes de cada test con `@Sql("/db/clean.sql")`
 
@@ -62,7 +62,7 @@ class RentalScenarioTests {
 TRUNCATE TABLE rental, equipment RESTART IDENTITY CASCADE;
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `SCENARIO_TESTS_CLEAN_THE_DATABASE`, en `TestingArchitectureTests`, da rojo si una clase `ScenarioTests` no lleva `@Sql`; el `git diff` de la tarea muestra que el script es `/db/clean.sql`.
 
 ### Las dependencias llegan con `@Autowired` sobre el campo
 
@@ -76,7 +76,7 @@ private MockMvc mockMvc;
 private ObjectMapper objectMapper;
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `SCENARIO_TESTS_INJECT_BY_FIELD`, en `TestingArchitectureTests`, da rojo si un constructor de una clase `ScenarioTests` recibe parámetros.
 
 ### El estado inicial se arma por los endpoints
 
@@ -96,7 +96,7 @@ private Long createEquipment(EquipmentRequest request) throws Exception {
 }
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** el `git diff` de la tarea muestra que el estado inicial se arma con MockMvc; si el test usa el repository, un comentario dice qué dato no permite crear la API.
 
 ## Qué evitar
 
