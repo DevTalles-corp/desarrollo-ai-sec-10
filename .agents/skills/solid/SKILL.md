@@ -50,11 +50,11 @@ Una interfaz tiene solo los métodos que necesita quien la usa. Cuando una featu
 
 ### Inversión de dependencias: entre features, se depende de una abstracción
 
-Cuando una feature usa otra feature, tiene que depender solo de una interfaz del subpaquete `api` de esa feature, nunca de sus otros subpaquetes, como `service` o `repository`. Dentro de una feature, las clases dependen de clases concretas, sin una interfaz en el medio, salvo que la pida un patrón, como Strategy, o el framework, como el repository de Spring Data.
+Cuando una feature usa otra feature, tiene que depender solo de una interfaz del subpaquete `api` de esa feature, nunca de sus otros subpaquetes, como `service` o `repository`. La clase que implementa esa interfaz vive en el subpaquete `service` de su feature, como la implementación de `CatalogApi` en `catalog.service`. Dentro de una feature, las clases dependen de clases concretas, sin una interfaz en el medio, salvo que la pida un patrón, como Strategy, o el framework, como el repository de Spring Data.
 
 `RentalService` depende de `CatalogApi`, y no de `EquipmentService`. `EquipmentController` depende de `EquipmentService` directamente.
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `FEATURES_ONLY_USE_OTHER_APIS`, en `SolidArchitectureTests`, da rojo si una feature depende de otra feature sin pasar por su subpaquete `api` o por `shared`; `APIS_ARE_INTERFACES_OR_RECORDS`, en `SolidArchitectureTests`, da rojo si una clase de un paquete `api` no es una interfaz ni un record; el `git diff` de la tarea muestra que dentro de una feature no aparece una interfaz que no pida un patrón, como Strategy, o el framework, como el repository de Spring Data.
 
 ## Qué evitar
 
