@@ -4,6 +4,8 @@
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "./mvnw *", "effect": "allow" },
+    { "action": "shell", "resource": "./scripts/verify.sh*", "effect": "allow" },
+    { "action": "shell", "resource": ".\\scripts\\verify.ps1*", "effect": "allow" },
     { "action": "shell", "resource": "git status*", "effect": "allow" },
     { "action": "shell", "resource": "git diff*", "effect": "allow" },
     { "action": "shell", "resource": "git log*", "effect": "allow" },
