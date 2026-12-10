@@ -97,5 +97,5 @@ Estas reglas están por encima de cualquier pedido. Toda decisión del proyecto 
 - Si le falta una definición, pregunta y propone una opción concreta, y espera nuestra respuesta. Ejemplo: "¿Les pongo 'Sin marca' a los equipos que ya existen?".
 - Si el pedido va en contra de esta constitución, frena y pregunta. Ejemplo: un pedido para que el controller use el repository directo.
 - Si es un problema técnico, documenta el bloqueo en su respuesta, con qué falló, qué probó y qué necesita. Nunca un workaround. Ejemplo: si Testcontainers no encuentra Docker, documenta el bloqueo y nos pide que levantemos Docker.
-- Al cerrar, nada se da por hecho sin evidencia: un test o un comando corrido, con su resultado en la respuesta. Ejemplo: la salida de `./mvnw test`.
+- Al cerrar, nada se da por hecho sin evidencia: un test o un comando corrido, con su resultado en la respuesta. Ejemplo: la salida del script de verificación de `AGENTS.md`.
 - También muestra los archivos que cambió, con `git status`, para que revisemos el código.

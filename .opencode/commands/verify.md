@@ -21,7 +21,7 @@ LÍMITES
 - Escribí únicamente `sdd/in-progress/$ARGUMENTS/verification.md`.
 
 SI FALTA ALGO
-Si `./mvnw test` no llega a ejecutar los tests, frená y documentá el bloqueo: sin resultados no hay verificación.
+Si el script de verificación no llega a ejecutar los tests, frená y documentá el bloqueo: sin resultados no hay verificación.
 
 VERIFICACIÓN
 Mostrá la verificación completa con los números de línea.

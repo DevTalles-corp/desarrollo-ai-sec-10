@@ -18,7 +18,7 @@ DECISIONES
 - Si `sdd/in-progress/$ARGUMENTS/tasks.md` no está en `status: approved`, frená y avisá.
 - Si no queda ninguna tarea sin tildar, frená y avisá.
 - Si `sdd/in-progress/$ARGUMENTS/progress.md` no existe, crealo con la plantilla `sdd/templates/progress.md`.
-- Tildá la tarea solo si `./mvnw test` da verde.
+- Tildá la tarea solo si el script de verificación de `AGENTS.md` da verde.
 - Si la tarea se traba, no la tildes y la entrada de `sdd/in-progress/$ARGUMENTS/progress.md` lleva la línea `Bloqueo`.
 - No commitees: el commit lo hacemos nosotros.
 
@@ -29,4 +29,4 @@ SI FALTA ALGO
 Si a la spec o al design les falta algo para construir la tarea, frená y avisá: lo que falta se resuelve en la spec o en el design.
 
 VERIFICACIÓN
-Mostrá la salida de `./mvnw test`, la entrada que escribiste en `sdd/in-progress/$ARGUMENTS/progress.md` y `git status`.
+Mostrá la salida del script de verificación, la entrada que escribiste en `sdd/in-progress/$ARGUMENTS/progress.md` y `git status`.
