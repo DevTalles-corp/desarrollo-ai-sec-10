@@ -22,7 +22,7 @@ Lo que cambia por el mismo motivo va junto, y lo que cambia por motivos distinto
 
 Al registrar un alquiler, `RentalService` valida que las fechas no se superpongan con otro alquiler del mismo equipo y lo guarda con su precio. Todo eso cambia cuando cambia la forma de alquilar, así que va junto en `RentalService`. El cálculo del precio cambia cuando cambian las tarifas, así que va en su propia clase, y `RentalService` le pide el precio.
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** el `git diff` de la tarea muestra que cada método nuevo cambia por el mismo motivo que el resto de su clase.
 
 ### Abierto/cerrado: una clase está abierta a extensión y cerrada a modificación
 

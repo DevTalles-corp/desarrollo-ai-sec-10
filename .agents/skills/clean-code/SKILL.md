@@ -27,7 +27,7 @@ public BigDecimal calculate(BigDecimal dailyRate, long days) {
 private static final int DAYS_PER_WEEK = 7;
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** el `git diff` de la tarea muestra que cada nombre nuevo dice qué es o qué hace, sin abreviaturas, y que cada número o texto del negocio está en una constante.
 
 ### Un método hace una sola cosa y se lee como una lista de pasos
 
@@ -42,7 +42,7 @@ public RentalResponse createRental(RentalRequest request) {
 }
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** `TooManyMethodParameters`, en `config/pmd/ruleset.xml`, hace fallar `./mvnw verify` si un método recibe más de tres parámetros; el `git diff` de la tarea muestra que cada método nuevo hace una sola cosa.
 
 ### Un comentario explica por qué, nunca qué
 
@@ -52,13 +52,13 @@ El qué lo dice el código. Si se necesita explicar qué hace una línea, el nom
 // La fórmula de cada tarifa la define la spec de alquileres
 ```
 
-**Cómo se verifica:** ninguno todavía.
+**Cómo se verifica:** el `git diff` de la tarea muestra que cada comentario nuevo explica por qué, no qué hace el código.
 
 ### Lo que no se usa se borra
 
 Imports, variables, métodos y código comentado que no se usan se eliminan. La versión anterior queda en git.
 
-**Cómo se verifica:** el `git diff` de la tarea no suma código comentado ni imports que no se usan.
+**Cómo se verifica:** `UnnecessaryImport`, `UnusedLocalVariable`, `UnusedPrivateField` y `UnusedPrivateMethod`, en `config/pmd/ruleset.xml`, hacen fallar `./mvnw verify` si queda un import, una variable, un atributo o un método privado sin usar; el `git diff` de la tarea no suma código comentado.
 
 ## Qué evitar
 
